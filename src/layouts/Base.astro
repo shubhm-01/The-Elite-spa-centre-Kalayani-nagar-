@@ -6,16 +6,16 @@ import SmoothScrollProvider from '../components/SmoothScrollProvider.tsx';
 import FloatingConciergeBar from '../components/FloatingConciergeBar.tsx';
 
 const {
-  title = 'Luxury Spa & Late-Night Wellness in Kalyani Nagar, Pune',
+  title = 'Spa & Massage in Kalyani Nagar, Pune',
   description = 'Experience restorative massage, candlelit couples suites, and botanical body rituals at The Elite Spa Centre in Kalyani Nagar, Pune. Open daily 8:00 AM – 3:00 AM.',
   image = B.heroPoster,
-  imageAlt = 'The Elite Spa Centre luxury sanctuary in Kalyani Nagar, Pune',
+  imageAlt = 'Illustrative stock image of a spa setting; not a photo of the centre or team',
   extraStructuredData = []
 } = Astro.props;
 
 const siteUrl = new URL('/', Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const pageTitle = title + ' | ' + B.name;
+const pageTitle = title.includes(B.name) ? title : `${title} | ${B.name}`;
 const metaDescription = description.length > 160
   ? description.slice(0, 160).replace(/\s+\S*$/, '').trimEnd()
   : description;
@@ -78,7 +78,6 @@ const structuredData = {
         }
       ],
       hasMap: B.maps,
-      sameAs: [B.maps],
       areaServed: [
         { '@type': 'Place', name: 'Kalyani Nagar, Pune' },
         { '@type': 'City', name: 'Pune' }
@@ -174,7 +173,7 @@ const floatWaHref = whatsappUrl('Hello The Elite Spa Centre, I would like to boo
     <div class="border-t border-[#D4AF7A]/18 bg-[#161412]/70 py-5">
       <div class="max-w-[1380px] mx-auto px-5 sm:px-8 text-center">
         <p class="text-[15px] sm:text-[16px] text-[#F4EFE6]/90 leading-[1.6]">
-          Conveniently located in Kalyani Nagar — minutes away from Koregaon Park, Viman Nagar, Kharadi &amp; Pune Airport.
+          Travelling from another Pune neighbourhood? Our one centre is at Vascon Mariplex Mall, Kalyani Nagar. Check live directions from your exact starting point before setting out.
         </p>
       </div>
     </div>
