@@ -12,4 +12,5 @@ export default defineConfig({
     host: true,
   },
   site: 'https://the-elite-spa-centre.pages.dev',
+  trailingSlash: 'always',
 });
